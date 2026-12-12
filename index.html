@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ETSU MBB Performance</title>
+<link rel="icon" type="image/png" href="assets/bucky-favicon.png">
+<link rel="apple-touch-icon" href="assets/bucky-running.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -422,13 +424,49 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
 .score{border-radius:6px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
 .empty a,.card a{color:inherit}
 .segs.s-ready,.segs.s-mon,.segs.s-fat{background:none}
+
+/* Bucky logo */
+.bucky{height:84px;width:auto;flex-shrink:0;margin:-8px 0 -10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+@media(max-width:560px){.bucky{height:60px;margin:-4px 0}}
+/* gauge band */
+.gband{background:radial-gradient(ellipse 70% 120% at 100% 0,rgba(255,199,44,.13),transparent 60%),linear-gradient(160deg,#0B2E5E,var(--navy) 65%,#03162F);border-radius:12px;padding:16px 20px 20px;color:#fff;box-shadow:0 3px 0 var(--gold),0 8px 22px rgba(4,30,66,.22)}
+.gband-h{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid rgba(255,199,44,.22)}
+.gband-h .gt{font:700 21px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.8px;color:var(--gold)}
+.gband-h .gd{color:#C3CFE2;font-size:13px}
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px 14px}
+@media(max-width:560px){.gauges{grid-template-columns:repeat(2,1fr)}}
+.gauge{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.gsvg{width:100%;max-width:170px}
+.gsvg svg{display:block;width:100%;height:auto;overflow:visible}
+.gbig{font:700 40px "Barlow Condensed","Arial Narrow",sans-serif;fill:#fff}
+.gunit{font:600 17px "Barlow Condensed","Arial Narrow",sans-serif;fill:#C3CFE2}
+.gcap{font:700 10px Inter,sans-serif;fill:#9FB0CA;letter-spacing:1.2px;text-transform:uppercase}
+.glbl{font:700 11.5px/1.2 Inter,sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.gsub{font-size:12.5px;color:#C3CFE2;margin-top:4px;line-height:1.4}
+.gsub .up{color:#5EDB94;font-weight:600}.gsub .dn{color:#FF7A6E;font-weight:600}
+.gleg{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;font-size:12px;color:#C3CFE2;margin-top:4px}
+.gleg span{white-space:nowrap}.gleg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.gsub a{color:var(--gold)}
+/* player tab */
+.plnav{display:flex;gap:8px;align-items:center}
+.plnav select{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-weight:600;min-width:200px}
+.plnav .btn{padding:8px 12px;font-size:16px;line-height:1}
+.plhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 18px;margin-bottom:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,199,44,.22)}
+.plname{font:700 38px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.6px;color:#fff}
+.plmeta{display:flex;flex-wrap:wrap;gap:6px 14px;color:#C3CFE2;font-size:13.5px;margin-top:6px;align-items:center}
+.plmeta .qpill{color:#fff}
+.plmeta .note-off{color:var(--gold);font-weight:600}
+.plbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px;align-items:start}
+.plbody>.wide{grid-column:1/-1}
+.plbody>.btn{justify-self:start}
+@media(max-width:560px){.plname{font-size:30px}.plnav{width:100%}.plnav select{flex:1;min-width:0}}
 @media(max-width:900px){.grid3>*,.grid2>*{min-width:0}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap brand">
   <div class="logo">
-    <div class="mark"><span>ETSU</span><small>BUCS</small></div>
+    <img class="bucky" src="assets/bucky-running.png" alt="ETSU Bucky" width="234" height="240">
     <div><div class="eyebrow">ETSU Buccaneers · Strength &amp; Conditioning</div><h1>Men's Basketball Performance</h1><div class="tag" id="subline">Force plate CMJ monitoring · Loading…</div></div>
   </div>
   <div class="hctl">
@@ -440,6 +478,7 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
 </div></header>
 <nav class="tabs" aria-label="Sections"><div class="wrap">
   <a href="#home" data-v="home">Home</a>
+  <a href="#player" data-v="player">Player</a>
   <a href="#profiles" data-v="profiles">Quadrant</a>
   <a href="#readiness" data-v="readiness">Readiness</a>
   <a href="#games" data-v="games">Game load</a>
@@ -457,12 +496,9 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
   <section class="view" id="v-home">
     <div class="brief" id="brief"></div>
     <div class="card" id="homeLift" hidden></div>
-    <div class="kpis">
-      <div class="kpi"><div class="lbl">Team readiness</div><div class="big" id="k-ready"></div><div class="sub" id="k-ready-s"></div></div>
-      <div class="kpi"><div class="lbl">Ready · Monitor · Fatigued</div><div class="big" id="k-bands"></div><div class="sub" id="k-bands-s"></div></div>
-      <div class="kpi"><div class="lbl">Team jump height</div><div class="big" id="k-jh"></div><div class="sub" id="k-jh-s"></div></div>
-      <div class="kpi"><div class="lbl">Team RSI-modified</div><div class="big" id="k-rsi"></div><div class="sub" id="k-rsi-s"></div></div>
-      <div class="kpi"><div class="lbl">Asymmetry flags (&gt;15%)</div><div class="big" id="k-asym"></div><div class="sub" id="k-asym-s"></div></div>
+    <div class="gband">
+      <div class="gband-h"><span class="gt">Team dashboard</span><span class="gd" id="gDate"></span></div>
+      <div class="gauges" id="gauges"></div>
     </div>
     <div class="grid3">
       <div class="card">
@@ -480,11 +516,18 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
         </tr></thead><tbody></tbody></table></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:18px">
-        <div class="card"><h3>Jumper types</h3><p class="note">Where the roster sits this test.</p><div class="qmini" id="qmini"></div><a href="#profiles" class="muted" style="display:inline-block;margin-top:12px;font-size:13px">Open the quadrant →</a></div>
         <div class="card"><h3>Needs attention</h3><p class="note">Lowest readiness and biggest flags.</p><div id="attention" class="defs"></div></div>
       </div>
     </div>
     <div class="card"><h3>Team trend</h3><p class="note">Team averages by test. A hollow point means most bodyweight readings that day were off, so jump numbers are likely inflated.</p><div class="box" id="trend"></div></div>
+  </section>
+
+  <!-- PLAYER -->
+  <section class="view" id="v-player">
+    <div class="pagehead"><div><h2>Player</h2><p>Everything on one player for the test date picked at the top: readiness, jump numbers, balance, game load, muscle map, training focus and his full test history.</p></div>
+      <div class="plnav"><button class="btn" id="plPrev" aria-label="Previous player">‹</button><select id="plSel" aria-label="Player"></select><button class="btn" id="plNext" aria-label="Next player">›</button></div></div>
+    <div class="gband" id="plHero"></div>
+    <div class="plbody" id="plBody"></div>
   </section>
 
   <!-- PROFILES -->
@@ -953,6 +996,7 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
     if (view === "games") { Promise.all([xhInit(), glInit()]).then(() => { glBind(); renderGames(); }); }
     if (!has) return;
     if (view === "home") renderHome();
+    if (view === "player") renderPlayerTab();
     if (view === "profiles") renderProfiles();
     if (view === "readiness") renderReadiness();
     if (view === "symmetry") renderSymmetry();
@@ -965,14 +1009,7 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
     const t = curTeam(), cur = curRows();
     const scored = cur.filter((r) => r.score != null);
     const counts = { ready: 0, mon: 0, fat: 0 }; scored.forEach((r) => counts[r.band]++);
-    $("k-ready").textContent = scored.length ? f1(d3.mean(scored, (r) => r.score)) + " / 10" : "—";
-    $("k-ready-s").textContent = scored.length ? `${scored.length} of ${cur.length} players scored` : "No baseline yet";
-    $("k-bands").innerHTML = scored.length ? `<span class="ok">${counts.ready}</span> · <span class="warn">${counts.mon}</span> · <span class="bad">${counts.fat}</span>` : "—";
-    $("k-bands-s").textContent = `${cur.length - scored.length} not scored`;
-    $("k-jh").textContent = f1(t.jh) + " cm"; $("k-rsi").textContent = f2(t.rsi);
-    const sub = (id, v, f, unit) => { const e = $(id); e.className = "sub"; if (v == null) { e.textContent = "First clean test"; return; } e.textContent = `${sgn(v, f)}${unit} vs ${dShort(t.ref)}`; if (Math.abs(v) > 1e-9) e.classList.add(v > 0 ? "ok" : "bad"); };
-    sub("k-jh-s", t.jh_chg, f1, " cm"); sub("k-rsi-s", t.rsi_chg, f2, "");
-    $("k-asym").textContent = `${t.asym_flags} of ${t.n}`; $("k-asym-s").textContent = "decel, push-off or landing";
+    renderGauges(t, cur, scored, counts);
 
     // briefing
     let s = `<b>${dLong(date)}.</b> `;
@@ -1003,7 +1040,7 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
     });
 
     // quadrant mini
-    const qm = $("qmini"); qm.replaceChildren();
+    const qm = $("qmini") || el("div"); qm.replaceChildren();
     QKEYS.forEach((q) => {
       const n = cur.filter((r) => r.q === q).length, row = el("div", "r");
       const lab = qPill(q); const bar = el("div", "bar"), fill = el("span"); fill.style.width = (100 * n / cur.length) + "%"; fill.style.background = css(Q[q].color); bar.appendChild(fill);
@@ -1105,6 +1142,10 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
   const QTINT = { elite: [251, 243, 222], power: [229, 238, 248], quick: [240, 234, 248], found: [238, 240, 243] };
   const SRGB = (s) => (s == null ? [93, 104, 121] : s >= 8 ? [28, 127, 71] : s >= 5 ? [176, 122, 0] : [184, 50, 42]);
   const LB = (kg) => (kg == null ? null : kg * 2.20462);
+  let LOGO = null;
+  fetch("assets/bucky-pdf.png").then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(b); })).then((d) => (LOGO = d)).catch(() => {});
+  // Draws Bucky at (x, y) with height h in a PDF header; returns the x where header text should start.
+  function pdfLogo(doc, x, y, h) { if (!LOGO) return x; const w = h * (779 / 799); try { doc.addImage(LOGO, "PNG", x, y, w, h); } catch (e) { return x; } return x + w + 12; }
   function pdfSafe(s) { return String(s).replace(/×/g, "x").replace(/[–—]/g, "-").replace(/[·•]/g, "-").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[^\x20-\x7E]/g, ""); }
 
   function buildPDF() {
@@ -1118,8 +1159,9 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
 
     // header
     doc.setFillColor(...NAVY); doc.rect(0, 0, PW, 62, "F"); doc.setFillColor(...GOLD); doc.rect(0, 62, PW, 3, "F");
-    font(8.5, "bold", GOLD); doc.text("ETSU MEN'S BASKETBALL", M, 24);
-    font(20, "bold", [255, 255, 255]); doc.text("Jump Snapshot", M, 47);
+    const LX = pdfLogo(doc, M - 6, 6, 50);
+    font(8.5, "bold", GOLD); doc.text("ETSU MEN'S BASKETBALL", LX, 24);
+    font(20, "bold", [255, 255, 255]); doc.text("Jump Snapshot", LX, 47);
     font(11, "normal", [205, 215, 230]); doc.text(T(dLong(date)), PW - M, 47, { align: "right" });
 
     // ----- quadrant chart -----
@@ -1275,8 +1317,9 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
 
     // header
     doc.setFillColor(...NAVY); doc.rect(0, 0, PW, 74, "F"); doc.setFillColor(...QC); doc.rect(0, 74, PW, 4, "F");
-    font(8, "bold", GOLD); doc.text("ETSU MEN'S BASKETBALL  -  PLAYER JUMP REPORT", M, 22);
-    font(24, "bold", [255, 255, 255]); doc.text(T(r.name), M, 52);
+    const LX = pdfLogo(doc, M - 6, 7, 60);
+    font(8, "bold", GOLD); doc.text("ETSU MEN'S BASKETBALL  -  PLAYER JUMP REPORT", LX, 22);
+    font(24, "bold", [255, 255, 255]); doc.text(T(r.name), LX, 52);
     font(10, "normal", [205, 215, 230]); doc.text(T(dLong(date)), PW - M, 34, { align: "right" });
     if (r.bw != null) doc.text(`${Math.round(LB(r.bw))} lb`, PW - M, 50, { align: "right" });
     font(8.5, "normal", [170, 185, 210]); doc.text(`Test ${F.hist.length} on file`, PW - M, 64, { align: "right" });
@@ -1456,8 +1499,9 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
 
     // header
     doc.setFillColor(...NAVY); doc.rect(0, 0, PW, 74, "F"); doc.setFillColor(...GOLD); doc.rect(0, 74, PW, 4, "F");
-    font(8, "bold", GOLD); doc.text("ETSU MEN'S BASKETBALL  -  TEAM JUMP REPORT", M, 22);
-    font(24, "bold", [255, 255, 255]); doc.text("How We're Doing", M, 52);
+    const LX = pdfLogo(doc, M - 6, 7, 60);
+    font(8, "bold", GOLD); doc.text("ETSU MEN'S BASKETBALL  -  TEAM JUMP REPORT", LX, 22);
+    font(24, "bold", [255, 255, 255]); doc.text("How We're Doing", LX, 52);
     font(10, "normal", [205, 215, 230]); doc.text(T(dLong(date)), PW - M, 34, { align: "right" });
     font(8.5, "normal", [170, 185, 210]); doc.text(`${F.n} players tested`, PW - M, 50, { align: "right" });
 
@@ -1908,10 +1952,16 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
     stat(f1(r.jh) + " cm", "Jump height" + (r.jh_chg == null ? "" : ` · ${pct(r.jh_chg)}`));
     stat(f2(r.rsi), "RSI-mod" + (r.rsi_chg == null ? "" : ` · ${pct(r.rsi_chg)}`));
     b.appendChild(stats);
+    const pp = el("button", "btn btn-gold", "Open his full player page →"); pp.onclick = () => { plName = name; location.hash = "player"; }; pp.style.justifySelf = "start"; b.appendChild(pp);
+    playerDetail(name, r, b);
+    $("drawer").classList.add("open"); $("scrim").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false"); $("dClose").focus();
+  }
+  function playerDetail(name, r, b, wide) {
+    const W = (c) => { if (wide) c.classList.add("wide"); return c; };
     if (r.flags.length) { const fc = el("div", "card"); fc.appendChild(el("h3", "", "Flags")); const d = el("div", "defs"); d.style.marginTop = "6px"; r.flags.forEach((f) => d.appendChild(el("div", f.level, f.text))); fc.appendChild(d); b.appendChild(fc); }
     if (r.max_asym != null) { const day = A.rows.filter((o) => o.date === r.date), av = {}; Object.keys(SYM).forEach((k) => (av[k] = symAvg(day, k))); const bc = balCard(r, av, true); bc.classList.add("in-drawer"); b.appendChild(bc); }
     if (games.length) { const gx = glAnalyze(name, glAsOf || isoToday()); if (gx.gl) b.appendChild(glCard(gx, true)); }
-    b.appendChild(anatomyCard(r));
+    b.appendChild(W(anatomyCard(r)));
     b.appendChild(planCard(r));
     const hist = A.rows.filter((o) => o.name === name).sort((a, c) => (a.date < c.date ? -1 : 1)), dates = A.team.map((t) => t.date);
     const mk = (title) => { const c = el("div", "card"); c.appendChild(el("h3", "", title)); const bx = el("div", "box"); c.appendChild(bx); b.appendChild(c); return bx; };
@@ -1923,9 +1973,126 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
     const hs = hist.filter((o) => o.score != null);
     if (hs.length) { const b3 = mk("Readiness"); lineChart(b3, dates, [{ name: "Readiness", color: css("--c3"), pts: hs.map((o) => ({ d: o.date, v: o.score })) }], { fmt: d3.format("d"), title: "1–10", sel: date, domain: [1, 10] }); }
     const rp = el("button", "btn", "Open his player report →"); rp.onclick = () => { closeDrawer(); prName = name; setReportKind("player"); location.hash = "reports"; }; b.appendChild(rp);
-    $("drawer").classList.add("open"); $("scrim").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false"); $("dClose").focus();
   }
   function closeDrawer() { $("drawer").classList.remove("open"); $("scrim").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); }
+
+
+  // ---------- gauges ----------
+  const GC = { ready: "#5EDB94", mon: "#FFC72C", fat: "#FF7A6E", none: "#5B6B88", track: "rgba(255,255,255,.13)", blue: "#6CB4F0" };
+  const QG = { elite: "#FFC72C", power: "#6CB4F0", quick: "#B993E6", found: "#94A0B2" };
+  const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const gsub = (...parts) => { const d = el("div", "gsub"); d.append(...parts); return d; };
+  const chgSpan = (v, f, unit) => (v == null || Math.abs(v) < 1e-9 ? el("span", "", v == null ? "—" : "no change") : el("span", v > 0 ? "up" : "dn", `${sgn(v, f)}${unit}`));
+  // o: { label, big, unit, cap, frac (0-1) + color, or segs [{v, color, name}], full (true = full circle), ticks, sub (node) }
+  function gauge(o) {
+    const g = el("div", "gauge"), box = el("div", "gsvg"); g.appendChild(box);
+    const S = 160, R = 68, T = 12, full = !!o.segs || o.full;
+    const a0 = full ? 0 : -0.75 * Math.PI, a1 = full ? 2 * Math.PI : 0.75 * Math.PI;
+    const svg = d3.select(box).append("svg").attr("viewBox", `0 0 ${S} ${S}`).attr("role", "img").attr("aria-label", o.aria || `${o.label}: ${o.big}${o.unit ? " " + o.unit : ""}${o.cap ? ", " + o.cap : ""}`);
+    const gg = svg.append("g").attr("transform", `translate(${S / 2},${S / 2})`);
+    const track = d3.arc().innerRadius(R - T).outerRadius(R).cornerRadius(full ? 0 : T / 2);
+    gg.append("path").attr("d", track({ startAngle: a0, endAngle: a1 })).attr("fill", GC.track);
+    if (o.ticks) for (let i = 0; i <= o.ticks; i++) { const a = a0 + ((a1 - a0) * i) / o.ticks - Math.PI / 2; gg.append("line").attr("x1", Math.cos(a) * (R + 3)).attr("y1", Math.sin(a) * (R + 3)).attr("x2", Math.cos(a) * (R + 7)).attr("y2", Math.sin(a) * (R + 7)).attr("stroke", "rgba(255,255,255,.35)").attr("stroke-width", 1.4); }
+    let parts;
+    if (o.segs) { const tot = d3.sum(o.segs, (x) => x.v) || 1; let c = 0; parts = o.segs.filter((x) => x.v > 0).map((x) => { const p = { s: a0 + ((a1 - a0) * c) / tot, e: a0 + ((a1 - a0) * (c + x.v)) / tot, color: x.color, tip: `${x.name}: ${x.v}` }; c += x.v; return p; }); }
+    else parts = [{ s: a0, e: a0 + (a1 - a0) * Math.max(0, Math.min(1, o.frac || 0)), color: o.color }];
+    const arc = d3.arc().innerRadius(R - T).outerRadius(R).cornerRadius(o.segs ? 1.5 : T / 2).padAngle(o.segs && parts.length > 1 ? 0.04 : 0);
+    const paths = gg.selectAll(null).data(parts).join("path").attr("fill", (d) => d.color);
+    paths.filter((d) => d.tip).append("title").text((d) => d.tip);
+    if (RM) paths.attr("d", (d) => arc({ startAngle: d.s, endAngle: d.e }));
+    else paths.attr("d", (d) => arc({ startAngle: d.s, endAngle: d.s })).transition().duration(900).delay((d, i) => i * 110).ease(d3.easeCubicOut)
+      .attrTween("d", (d) => { const it = d3.interpolate(d.s, d.e); return (t) => arc({ startAngle: d.s, endAngle: it(t) }); });
+    const ct = gg.append("text").attr("text-anchor", "middle").attr("class", "gbig").attr("y", o.cap ? 8 : 13);
+    ct.append("tspan").text(o.big); if (o.unit) ct.append("tspan").attr("class", "gunit").attr("dx", 2).text(o.unit);
+    if (o.cap) gg.append("text").attr("text-anchor", "middle").attr("class", "gcap").attr("y", full ? 28 : 30).text(o.cap);
+    g.appendChild(el("div", "glbl", o.label));
+    if (o.sub) g.appendChild(o.sub);
+    return g;
+  }
+  const legend = (items) => { const d = el("div", "gleg"); items.forEach(([c, t]) => { const sp = el("span"); const i = el("i"); i.style.background = c; sp.append(i, t); d.appendChild(sp); }); return d; };
+
+  function renderGauges(t, cur, scored, counts) {
+    const box = $("gauges"); box.replaceChildren();
+    $("gDate").textContent = `${dLong(date)} · ${cur.length} players tested`;
+    const avg = scored.length ? d3.mean(scored, (r) => r.score) : null, ab = band(avg == null ? null : Math.round(avg));
+    const clean = A.team.filter((x) => !x.bw_issue), best = (k) => d3.max(clean.length ? clean : A.team, (x) => x[k]);
+    const chg = (v, f, unit) => (v == null ? gsub("First clean test") : gsub(chgSpan(v, f, unit), ` vs ${dShort(t.ref)}`));
+    box.appendChild(gauge({ label: "Team readiness", frac: avg == null ? 0 : avg / 10, color: GC[ab], big: avg == null ? "—" : f1(avg), unit: avg == null ? "" : "/10", ticks: 10, cap: BAND[ab][0], sub: gsub(scored.length ? `${scored.length} of ${cur.length} players scored` : "No baseline yet") }));
+    const none = cur.length - scored.length;
+    box.appendChild(gauge({ label: "Squad status", segs: [{ v: counts.ready, color: GC.ready, name: "Ready" }, { v: counts.mon, color: GC.mon, name: "Monitor" }, { v: counts.fat, color: GC.fat, name: "Fatigued" }, { v: none, color: GC.none, name: "Not scored" }], big: String(cur.length), cap: "players",
+      sub: legend([[GC.ready, `${counts.ready} Ready`], [GC.mon, `${counts.mon} Monitor`], [GC.fat, `${counts.fat} Fatigued`], ...(none ? [[GC.none, `${none} No score`]] : [])]) }));
+    const bj = best("jh"), br = best("rsi");
+    box.appendChild(gauge({ label: "Team jump height", frac: t.jh / bj, color: GC.mon, big: f1(t.jh), unit: "cm", cap: `${Math.round((100 * t.jh) / bj)}% of best`, sub: chg(t.jh_chg, f1, " cm") }));
+    box.appendChild(gauge({ label: "Team RSI-modified", frac: t.rsi / br, color: GC.blue, big: f2(t.rsi), cap: `${Math.round((100 * t.rsi) / br)}% of best`, sub: chg(t.rsi_chg, f2, "") }));
+    const af = t.asym_flags / t.n;
+    box.appendChild(gauge({ label: "Asymmetry flags", frac: af, color: af > 0.5 ? GC.fat : af > 0.25 ? GC.mon : GC.ready, big: String(t.asym_flags), unit: `/${t.n}`, cap: "over 15%", sub: gsub("Braking, push-off or landing") }));
+    const qc = {}; QKEYS.forEach((q) => (qc[q] = cur.filter((r) => r.q === q).length));
+    const qa = el("a", "", "Open the quadrant →"); qa.href = "#profiles";
+    const qsub = legend(QKEYS.map((q) => [QG[q], `${qc[q]} ${Q[q].name}`])); const qwrap = el("div"); qwrap.append(qsub, gsub(qa));
+    box.appendChild(gauge({ label: "Jumper types", segs: QKEYS.map((q) => ({ v: qc[q], color: QG[q], name: Q[q].name })), big: String(qc.elite), cap: "elite", sub: qwrap }));
+  }
+
+  // ---------- PLAYER TAB ----------
+  let plName = null; try { plName = localStorage.getItem("etsu-player"); } catch (e) { /* ignore */ }
+  const plNames = () => [...new Set(A.rows.map((r) => r.name))].sort((a, b) => a.localeCompare(b));
+  const byDate = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  function plStep(d) { const n = plNames(), i = n.indexOf(plName); plName = n[(i + d + n.length) % n.length]; renderPlayerTab(); }
+  function renderPlayerTab() {
+    const names = plNames(); if (!names.length) return;
+    if (!names.includes(plName)) plName = names[0];
+    try { localStorage.setItem("etsu-player", plName); } catch (e) { /* ignore */ }
+    const onDate = new Set(curRows().map((r) => r.name));
+    $("plSel").replaceChildren(...names.map((n) => new Option(n + (onDate.has(n) ? "" : " (not on this test)"), n))); $("plSel").value = plName;
+    const hist = A.rows.filter((o) => o.name === plName).sort(byDate);
+    const r = hist.find((o) => o.date === date) || hist.filter((o) => o.date <= date).pop() || hist[hist.length - 1];
+    const day = A.rows.filter((o) => o.date === r.date), prev = symPrev(r);
+
+    // hero
+    const hero = $("plHero"); hero.replaceChildren();
+    const hd = el("div", "plhead"), left = el("div");
+    left.appendChild(el("div", "plname", plName));
+    const meta = el("div", "plmeta"); const qp = el("span", "qpill"); const qi = el("i"); qi.style.background = QG[r.q]; qp.append(qi, Q[r.q].name); meta.appendChild(qp);
+    meta.appendChild(el("span", "", `Tested ${dLong(r.date)}`));
+    if (r.date !== date) meta.appendChild(el("span", "note-off", `Not on the ${dShort(date)} test — showing his latest`));
+    meta.appendChild(el("span", "", `${hist.length} test${hist.length > 1 ? "s" : ""} on file`));
+    left.appendChild(meta); hd.appendChild(left);
+    hero.appendChild(hd);
+    const gs = el("div", "gauges"); hero.appendChild(gs);
+    const rank = (k) => 1 + day.filter((o) => o[k] > r[k]).length, n = day.length;
+    const pctile = (k) => (n > 1 ? 1 - (rank(k) - 1) / (n - 1) : 1);
+    const team = A.team.find((x) => x.date === r.date);
+    gs.appendChild(gauge({ label: "Readiness", frac: r.score == null ? 0 : r.score / 10, color: GC[r.band], big: r.score == null ? "—" : String(r.score), unit: r.score == null ? "" : "/10", ticks: 10, cap: BAND[r.band][0],
+      sub: r.rsi_chg == null ? gsub(r.bw_flag ? "Bodyweight reading off" : "First test — baseline set") : gsub("RSI ", chgSpan(r.rsi_chg * 100, (v) => Math.round(v), "%"), " · Jump ", chgSpan(r.jh_chg * 100, (v) => Math.round(v), "%"), " vs base") }));
+    gs.appendChild(gauge({ label: "Jump height", frac: pctile("jh"), color: GC.mon, big: f1(r.jh), unit: "cm", cap: `#${rank("jh")} of ${n}`, sub: gsub(chgSpan(r.jh - team.jh, f1, " cm"), " vs team avg") }));
+    gs.appendChild(gauge({ label: "RSI-modified", frac: pctile("rsi"), color: GC.blue, big: f2(r.rsi), cap: `#${rank("rsi")} of ${n}`, sub: gsub(chgSpan(r.rsi - team.rsi, f2, ""), " vs team avg") }));
+    gs.appendChild(gauge({ label: "Bodyweight", full: true, frac: 1, color: "rgba(255,199,44,.55)", big: r.bw == null ? "—" : String(Math.round(LB(r.bw))), unit: r.bw == null ? "" : "lb", cap: r.bw == null ? "" : `${f1(r.bw)} kg`,
+      sub: prev && prev.bw != null && r.bw != null ? gsub(chgSpan(LB(r.bw) - LB(prev.bw), f1, " lb"), ` vs ${dShort(prev.date)}`) : gsub(r.bw_flag ? "Reading looked off" : "First weigh-in on file") }));
+    const ma = r.max_asym, mk = ma == null ? null : [["Braking", r.decel_abs, r.decel], ["Push-off", r.conc_abs, r.conc], ["Landing", r.land_abs, r.land]].sort((a, b) => (b[1] ?? -1) - (a[1] ?? -1))[0];
+    gs.appendChild(gauge({ label: "Max asymmetry", frac: ma == null ? 0 : Math.min(1, ma / 30), color: ma == null ? GC.none : ma > 15 ? GC.fat : ma > 10 ? GC.mon : GC.ready, big: ma == null ? "—" : String(Math.round(ma)), unit: ma == null ? "" : "%", cap: mk ? `${mk[0]} ${mk[2] > 0 ? "L" : "R"}` : "",
+      sub: gsub(r.flags.length ? `${r.flags.length} flag${r.flags.length > 1 ? "s" : ""} this test` : "No flags this test") }));
+
+    // body: history first, then the profile cards
+    const b = $("plBody"); b.replaceChildren();
+    const hc = el("div", "card wide"); hc.appendChild(el("h3", "", "Test history")); hc.appendChild(el("p", "note", "Every force plate test on file, newest first. Asymmetry: L or R is the side doing more."));
+    const tbx = el("div", "tablebox"), tbl = el("table"); tbl.style.minWidth = "820px";
+    const thead = el("thead"), htr = el("tr"); [["Date", "l"], ["Readiness", ""], ["Jumper type", "l"], ["BW (lb)", ""], ["Jump ht (cm)", ""], ["RSI-mod", ""], ["Braking", ""], ["Push-off", ""], ["Landing", ""], ["Flags", "l"]].forEach(([h, c]) => { const th = el("th", c); th.appendChild(el("span", "", h)); th.firstChild.style.cssText = "display:block;padding:9px 10px"; htr.appendChild(th); });
+    thead.appendChild(htr); tbl.appendChild(thead);
+    const tb = el("tbody");
+    hist.slice().reverse().forEach((o) => {
+      const tr = el("tr"); if (o.date === r.date) tr.style.background = "rgba(255,199,44,.12)";
+      tr.appendChild(el("td", "l", dLong(o.date)));
+      const sc = el("td"); sc.appendChild(scoreBox(o)); tr.appendChild(sc);
+      const qt = el("td", "l"); qt.appendChild(qPill(o.q)); tr.appendChild(qt);
+      tr.appendChild(el("td", o.bw_flag ? "warn" : "", o.bw == null ? "—" : String(Math.round(LB(o.bw)))));
+      tr.appendChild(el("td", "", f1(o.jh))); tr.appendChild(el("td", "", f2(o.rsi)));
+      tr.appendChild(el("td", asymCls(o.decel), asymTxt(o.decel))); tr.appendChild(el("td", asymCls(o.conc), asymTxt(o.conc)));
+      tr.appendChild(el("td", o.land_abs > 25 ? "bad" : o.land_abs > 15 ? "warn" : "", asymTxt(o.land)));
+      const fl = el("td", "l"); fl.style.whiteSpace = "normal"; o.flags.forEach((f, i) => { if (i) fl.append(" "); fl.appendChild(el("span", "pill " + (f.level === "bad" ? "p-fat" : "p-mon"), f.short)); }); if (!o.flags.length) fl.appendChild(el("span", "muted", "—")); tr.appendChild(fl);
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb); tbx.appendChild(tbl); hc.appendChild(tbx); b.appendChild(hc);
+    playerDetail(plName, r, b, true);
+  }
 
   // ---------- chart helpers ----------
   function tipFor(box) {
@@ -2099,8 +2266,9 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
     const newPage = () => { footer(); doc.addPage(); page++; y = 40; };
     // header
     doc.setFillColor(...NAVY); doc.rect(0, 0, PW, 66, "F"); doc.setFillColor(...GOLD); doc.rect(0, 66, PW, 3, "F");
-    font(8.5, "bold", GOLD); doc.text("ETSU MEN'S BASKETBALL", M, 24);
-    font(20, "bold", [255, 255, 255]); doc.text("Open Weight Room / Extra Hours", M, 49);
+    const LX = pdfLogo(doc, M - 6, 6, 54);
+    font(8.5, "bold", GOLD); doc.text("ETSU MEN'S BASKETBALL", LX, 24);
+    font(20, "bold", [255, 255, 255]); doc.text("Open Weight Room / Extra Hours", LX, 49);
     font(10.5, "normal", [205, 215, 230]); doc.text(T(R.label), PW - M, 49, { align: "right" });
     y = 90;
     // highlights
@@ -2648,7 +2816,7 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
     if (h === "report" || h === "coach-report") { setReportKind("coach"); h = "reports"; }
     if (h === "player-report") { setReportKind("player"); h = "reports"; }
     if (h === "team-report") { setReportKind("team"); h = "reports"; }
-    view = ["home", "profiles", "readiness", "games", "lifts", "symmetry", "reports", "extra", "data"].includes(h) ? h : "home"; closeDrawer(); render(); window.scrollTo(0, 0); }
+    view = ["home", "player", "profiles", "readiness", "games", "lifts", "symmetry", "reports", "extra", "data"].includes(h) ? h : "home"; closeDrawer(); render(); window.scrollTo(0, 0); }
   window.addEventListener("hashchange", route);
   $("file").addEventListener("change", (e) => { addFiles([...e.target.files]); e.target.value = ""; });
   $("addBtn").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } });
@@ -2658,6 +2826,8 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
   document.addEventListener("dragleave", () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) document.body.classList.remove("dragging"); });
   document.addEventListener("drop", (e) => { e.preventDefault(); dragDepth = 0; document.body.classList.remove("dragging"); const all = [...(e.dataTransfer?.files || [])], xl = all.find((x) => /\.xls[xm]?$/i.test(x.name)); if (xl) { lcFromFile(xl); return; } const f = all.filter((x) => /\.csv$/i.test(x.name) || x.type === "text/csv"); if (f.length) addFiles(f); else toast("Drop a .csv file from ForceDecks or the lifting Excel file."); });
   $("dateSel").addEventListener("change", (e) => { date = e.target.value; render(); });
+  $("plSel").addEventListener("change", (e) => { plName = e.target.value; renderPlayerTab(); });
+  $("plPrev").addEventListener("click", () => plStep(-1)); $("plNext").addEventListener("click", () => plStep(1));
   document.querySelectorAll("#roster th button, #dtable th button").forEach((b) => b.addEventListener("click", () => {
     const id = b.closest("table").id, k = b.dataset.k, s = sorts[id];
     if (s[0] === k) s[1] = -s[1]; else { s[0] = k; s[1] = ["name", "qorder", "flagtxt", "score"].includes(k) ? 1 : -1; } render();
