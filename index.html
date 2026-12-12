@@ -11,7 +11,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="lifts.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 :root{
   --navy:#041E42; --navy2:#0B2A55; --gold:#FFC72C;
@@ -187,38 +186,6 @@ td .pname{font-weight:600}
 .scale{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
 .scale span{flex:1;min-width:70px;text-align:center;font-size:12px;padding:6px 4px;border-radius:6px;font-weight:600}
 
-/* 3D muscle map (player profile) */
-:root{--m-strong:#2E9E5B;--m-avg:#E2B13C;--m-focus:#D2453B;--m-support:#D9D2C9;--m-idle:#D9D2C9;--m-bone:#EEE7DA;--m-drive:#1F5FA8;--m-help:#8DB4DF}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--m-strong:#4CC27F;--m-avg:#F0B429;--m-focus:#F06A5F;--m-support:#566176;--m-idle:#566176;--m-bone:#9AA3B2;--m-drive:#6CB4F0;--m-help:#35577E}}
-:root[data-theme="dark"]{--m-strong:#4CC27F;--m-avg:#F0B429;--m-focus:#F06A5F;--m-support:#566176;--m-idle:#566176;--m-bone:#9AA3B2;--m-drive:#6CB4F0;--m-help:#35577E}
-.ana .anactl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:10px 0}
-.ana .seg button{padding:6px 10px;font-size:12.5px;white-space:nowrap}
-@media(max-width:560px){.ana .seg{width:100%}.ana .seg button{flex:1;padding:6px 4px;font-size:12px}}
-.ana-stage{position:relative;height:440px;border-radius:10px;background:radial-gradient(ellipse at 50% 40%,var(--soft),var(--panel) 75%);border:1px solid var(--line);overflow:hidden}
-@media(max-width:560px){.ana-stage{height:400px}}
-.ana-canvas{display:block;touch-action:none;cursor:grab}.ana-canvas:active{cursor:grabbing}
-.ana-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:13px}
-.ana-side{position:absolute;top:10px;font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);pointer-events:none}
-.ana-side.l{left:12px}.ana-side.r{right:12px}
-.ana .tip{white-space:normal;max-width:220px}
-.ana-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:10px}
-.ana-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.ana-detail{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--soft)}
-.ana-detail h4{margin:0;font-size:15px}
-.ana-detail .role{margin:4px 0 8px;font-size:13px;color:var(--muted)}
-.ana-detail ul{margin:6px 0 0;padding-left:18px;font-size:13px}
-.ana-detail .sub{margin-top:10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
-.ana-detail .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.ana-detail .x{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:1px 8px;cursor:pointer}
-.ana-list{display:grid;gap:4px;margin-top:12px}
-.ana-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:13.5px}
-.ana-row[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.ana-row .lr{font-size:11px;color:var(--muted);margin-right:3px}
-.mchip{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
-.mchip.strong{background:var(--okbg);color:var(--ok)}.mchip.avg{background:var(--warnbg);color:var(--warn)}.mchip.focus{background:var(--badbg);color:var(--bad)}.mchip.support{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
-.ana-fine{font-size:11.5px;color:var(--muted);margin:10px 0 0}
-.ana-fine a{color:inherit}
-
 /* drawer */
 .scrim{position:fixed;inset:0;background:rgba(4,15,35,.45);z-index:40;display:none}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .22s ease;overflow-y:auto;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
@@ -296,34 +263,6 @@ body.dragging .dropveil{display:grid}
 .xh-lead .num{text-align:right;font-weight:700}
 [hidden]{display:none!important}
 
-/* game load */
-.p-top{background:color-mix(in srgb,var(--c2) 14%,var(--panel));color:var(--c2)}
-.gl-entry{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px 14px;margin-top:14px}
-.gl-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:5px 6px 5px 10px;background:var(--panel)}
-.gl-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
-.gl-row input{width:64px;text-align:right;font-variant-numeric:tabular-nums}
-.gl-row.dnp{background:var(--soft)}.gl-row.dnp .nm{color:var(--muted)}
-.gl-dnp{border:1px solid var(--line);background:transparent;border-radius:6px;padding:3px 7px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer}
-.gl-dnp[aria-pressed=true]{background:var(--muted);color:var(--panel);border-color:var(--muted)}
-.gl-total{font-size:13px;color:var(--muted)}
-.gl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
-.gl-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--gc,var(--line))}
-.gl-card .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.gl-card .hd b{font-size:15.5px;cursor:pointer}
-.gl-card .hd b:hover{text-decoration:underline}
-.gl-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
-.gl-stats div{background:var(--soft);border-radius:8px;padding:6px 4px}
-.gl-stats .num{font-size:21px;font-weight:700;line-height:1.1;display:block;font-variant-numeric:tabular-nums}
-.gl-stats .lbl{font-size:11px;color:var(--muted);line-height:1.2;display:block}
-.gl-why{font-size:13.5px;margin:0}
-.gl-plan{display:grid;grid-template-columns:96px 1fr;gap:7px 10px;font-size:13.5px;margin:0}
-.gl-plan dt{color:var(--muted);font-weight:600}.gl-plan dd{margin:0}
-.gl-notes{display:grid;gap:4px;font-size:12.5px;margin:0;padding:0;list-style:none}
-.gl-notes li{padding-left:14px;position:relative}
-.gl-notes li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:currentColor}
-.gl-filter{display:flex;flex-wrap:wrap;gap:6px}
-.gl-filter button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
-.gl-filter button[aria-pressed=true]{border-color:var(--accent);color:var(--fg);background:var(--soft)}
 /* lift calendar */
 .lc-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .lc-dow{font-size:11.5px;font-weight:600;color:var(--muted);text-align:center;padding:2px 0}
@@ -481,7 +420,6 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
   <a href="#player" data-v="player">Player</a>
   <a href="#profiles" data-v="profiles">Quadrant</a>
   <a href="#readiness" data-v="readiness">Readiness</a>
-  <a href="#games" data-v="games">Game load</a>
   <a href="#lifts" data-v="lifts">Lift calendar</a>
   <a href="#symmetry" data-v="symmetry">Symmetry analysis</a>
   <a href="#reports" data-v="reports">Reports</a>
@@ -524,7 +462,7 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
 
   <!-- PLAYER -->
   <section class="view" id="v-player">
-    <div class="pagehead"><div><h2>Player</h2><p>Everything on one player for the test date picked at the top: readiness, jump numbers, balance, game load, muscle map, training focus and his full test history.</p></div>
+    <div class="pagehead"><div><h2>Player</h2><p>Everything on one player for the test date picked at the top: readiness, jump numbers, left-right balance, training focus and his full test history.</p></div>
       <div class="plnav"><button class="btn" id="plPrev" aria-label="Previous player">‹</button><select id="plSel" aria-label="Player"></select><button class="btn" id="plNext" aria-label="Next player">›</button></div></div>
     <div class="gband" id="plHero"></div>
     <div class="plbody" id="plBody"></div>
@@ -550,58 +488,6 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
       <div class="card"><h3>Score distribution</h3><p class="note">How many players at each score this test.</p><div class="box" id="rdist"></div></div>
     </div>
     <div class="card"><h3>Left–right asymmetry</h3><p class="note">Not part of the score, but worth checking alongside it. Left of center favors the left leg. Shaded bands mark 10% and 15%.</p><div class="box" id="asym"></div><div class="legend" id="asymLegend"></div></div>
-  </section>
-
-  <!-- GAME LOAD -->
-  <section class="view" id="v-games">
-    <div class="pagehead"><div><h2>Game load</h2><p>Enter each player's minutes after every game. The dashboard combines his minutes with his latest jump test to say what he needs next: recover, manage, keep going, or top up the conditioning he isn't getting from games.</p></div>
-      <div class="toolbar"><button class="btn" id="glCsv">⬇ Download CSV</button><label class="btn" for="glImport" tabindex="0">⬆ Import CSV</label><input type="file" id="glImport" accept=".csv,text/csv"></div></div>
-
-    <div class="card">
-      <div class="toolbar" style="justify-content:space-between">
-        <div class="toolbar"><b>Game</b>
-          <select id="glSel" aria-label="Game" style="min-width:230px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel)"></select>
-          <button class="btn btn-gold" id="glNew">＋ New game</button></div>
-        <button class="btn" id="glDel">Delete game</button>
-      </div>
-      <div id="glForm">
-        <div class="toolbar" style="margin-top:14px">
-          <label class="muted" for="glDate" style="font-size:13px">Date</label><input type="date" id="glDate" class="xh-in" style="width:auto">
-          <label class="muted" for="glOpp" style="font-size:13px">Opponent</label><input id="glOpp" class="xh-in" placeholder="e.g. Wofford" style="width:200px">
-          <select id="glSite" class="xh-in" style="width:auto" aria-label="Home or away"><option value="">Home / away</option><option>Home</option><option>Away</option><option>Neutral</option></select>
-          <label class="muted" for="glOT" style="font-size:13px">OT periods</label><input type="number" id="glOT" class="xh-in" min="0" max="5" step="1" style="width:64px">
-        </div>
-        <div class="gl-entry" id="glEntry"></div>
-        <div class="toolbar" style="justify-content:space-between;margin-top:12px">
-          <div class="toolbar"><button class="btn" id="glBlankDnp">Mark blanks DNP</button><input class="xh-in" id="glNewName" placeholder="Add a player not on the list…" style="width:240px"><button class="btn" id="glNewAdd">Add</button></div>
-          <span class="gl-total" id="glTotal"></span>
-        </div>
-      </div>
-      <div class="empty" id="glNone" style="padding:30px 16px" hidden>No games yet. Click <b>＋ New game</b> to enter minutes.</div>
-      <div class="muted" id="glSaved" style="font-size:12.5px;margin-top:8px"></div>
-    </div>
-
-    <div class="toolbar" style="justify-content:space-between;margin-bottom:-4px">
-      <div class="toolbar"><h3 style="margin:0">Readiness with game load</h3><span class="muted" style="font-size:13px">as of</span><input type="date" id="glAsOf" class="xh-in" style="width:auto"><button class="btn" id="glToday">Today</button></div>
-      <div class="gl-filter" id="glFilter"></div>
-    </div>
-    <div class="kpis" id="glKpis"></div>
-    <div class="grid3">
-      <div class="card"><h3>Minutes vs readiness</h3><p class="note">Each dot is a player: minutes per game over the last 7 days across (out of 40), latest jump readiness up. Top right is handling heavy minutes, bottom right is wearing down, top left has legs to spare. Click a dot for his profile.</p><div class="box" id="glScatter" style="min-height:340px"></div><div class="legend" id="glLegend"></div></div>
-      <div class="card"><h3>Who needs what</h3><p class="note">Grouped by next step.</p><div class="defs" id="glGroups"></div></div>
-    </div>
-    <div class="card" id="glTeam" hidden><h3>Whole team this week</h3><div class="defs" id="glTeamList" style="margin-top:6px;color:var(--fg)"></div></div>
-    <div class="gl-cards" id="glCards"></div>
-    <div class="card"><div class="toolbar" style="justify-content:space-between"><h3 style="margin:0">Player minutes and readiness over time</h3>
-      <select id="glPlayer" aria-label="Player" style="min-width:180px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel)"></select></div>
-      <p class="note" id="glPNote" style="margin-top:8px"></p><div class="box" id="glTrend"></div><div class="legend" id="glTrendLegend"></div></div>
-    <div class="card"><h3>How it decides</h3><div class="defs" style="margin-top:8px">
-      <div><b>Game load</b> is his share of the available minutes in his games over the 7 days up to the "as of" date — 40 per game, plus 5 per overtime — so it reads the same whether the week has one game or three. <b>Heavy</b>: 70%+ (about 28+ a game), or 34+ in any one game, or a big jump over his usual week. <b>Moderate</b>: 40–69% (about 16–27 a game). <b>Light</b>: under 40% (under 16 a game). <b>DNP</b>: 0.</div>
-      <div><b>Readiness</b> is his latest jump test score (1–10 vs his own baseline) from the Readiness tab.</div>
-      <div><b>Recover</b> = heavy minutes + fatigued. <b>Manage</b> = heavy + monitor. <b>Handling it</b> = heavy + ready. <b>Check in</b> = fatigued without heavy minutes, so something besides games is wearing on him. <b>Top-up</b> = light minutes or DNP with fresh legs: add conditioning so his fitness keeps up with the guys playing. <b>On track</b> = everything else.</div>
-      <div><b>Minutes spike</b>: last 7 days is 1.5× or more his average week over the 3 weeks before (needs 2 weeks of games). <b>Minutes drop</b>: half or less. <b>Retest</b> is suggested when his last jump came before games he's played since.</div>
-      <div>Leave a box blank if you don't have his minutes; enter 0 or tap <b>DNP</b> if he didn't play. Saves in this browser; <b>Download CSV</b> and upload it to the GitHub <b>data</b> folder as <b>game-minutes.csv</b> so it loads for everyone.</div>
-    </div></div>
   </section>
 
   <!-- LIFT CALENDAR -->
@@ -983,17 +869,16 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
 
   function render() {
     const has = A.rows.length > 0;
-    $("empty").hidden = has || view === "data" || view === "extra" || view === "games" || view === "lifts";
+    $("empty").hidden = has || view === "data" || view === "extra" || view === "lifts";
     const dates = A.team.map((t) => t.date);
     $("subline").textContent = has ? `Force plate CMJ monitoring · ${dates.length} test${dates.length > 1 ? "s" : ""} · ${new Set(A.rows.map((r) => r.name)).size} players` : "Force plate CMJ monitoring · no tests yet";
     if (has && !dates.includes(date)) date = dates[dates.length - 1];
     $("dateSel").replaceChildren(...dates.slice().reverse().map((d) => new Option(dLong(d), d))); if (has) $("dateSel").value = date;
-    document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + view && (has || view === "data" || view === "extra" || view === "games" || view === "lifts")));
+    document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + view && (has || view === "data" || view === "extra" || view === "lifts")));
     document.querySelectorAll("nav.tabs a").forEach((a) => (a.dataset.v === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     renderData();
     if (view === "extra") { xhInit().then(renderExtra); }
-    if (view === "lifts") { Promise.all([xhInit(), glInit()]).then(() => { lcBind(); renderLifts(); }); }
-    if (view === "games") { Promise.all([xhInit(), glInit()]).then(() => { glBind(); renderGames(); }); }
+    if (view === "lifts") { xhInit().then(() => { lcBind(); renderLifts(); }); }
     if (!has) return;
     if (view === "home") renderHome();
     if (view === "player") renderPlayerTab();
@@ -1747,200 +1632,6 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
   }
 
   // ---------- drawer ----------
-  // ================= 3D muscle map =================
-  // Which muscles each force-plate quality points to. Force plates measure forces, not muscles,
-  // so this is an interpretation; left/right differences come straight from the asymmetry columns.
-  const MREG = [
-    { id: "quads", name: "Quadriceps", keys: ["vastus_lateralis", "vastus_medialis", "vastus_intermedius", "rectus_femoris"],
-      metrics: [["brake", 0.5], ["out", 0.5]], asym: ["decel", "conc"], phase: { brake: 1, push: 1, land: 1 }, train: "squat",
-      role: "Front of the thigh. Slows the dip on the way down, then straightens the knee to drive the jump." },
-    { id: "glutes", name: "Glutes", keys: ["gluteus_maximus"],
-      metrics: [["out", 1]], asym: ["decel", "conc"], phase: { brake: 0.6, push: 1, land: 0.6 }, train: "hinge",
-      role: "The main hip extensor and the biggest single driver of jump height." },
-    { id: "hams", name: "Hamstrings", keys: ["semitendinosus", "semimembranosus", "biceps_femoris_long", "biceps_femoris_short"],
-      metrics: [["out", 0.6], ["brake", 0.4]], asym: ["conc"], phase: { brake: 0.6, push: 0.7, land: 0.5 }, train: "hinge",
-      role: "Back of the thigh. Extends the hip with the glutes and helps control the dip." },
-    { id: "adductors", name: "Adductors", keys: ["adductor_magnus", "adductor_longus", "adductor_brevis", "gracilis", "pectineus"],
-      metrics: [["out", 1]], asym: ["conc"], phase: { brake: 0.4, push: 0.6, land: 0.4 }, train: "hinge",
-      role: "Inner thigh. The adductor magnus works as a hip extensor during the push." },
-    { id: "calves", name: "Calves", keys: ["gastrocnemius_medial", "gastrocnemius_lateral", "soleus", "plantaris"],
-      metrics: [["speed", 1]], asym: ["conc", "land"], phase: { brake: 0.4, push: 1, land: 1 }, train: "calf",
-      role: "Last link in the push and first to take the landing. Quick, stiff ankles show up as a better RSI-mod." },
-    { id: "hipstab", name: "Hip stabilizers", keys: ["gluteus_medius", "gluteus_minimus", "tensor_fasciae_latae"],
-      metrics: [["landsym", 1]], asym: ["land"], phase: { brake: 0.5, push: 0.3, land: 1 }, train: "land",
-      role: "Side of the hip. Keeps the pelvis level and the knees tracking over the toes, especially on landing." },
-    { id: "shins", name: "Shins", keys: ["tibialis_anterior"], metrics: [], asym: [], phase: { brake: 0.3, land: 0.6 }, train: null,
-      role: "Front of the lower leg. Controls the foot and ankle as he lands." },
-    { id: "core", name: "Core & trunk", keys: ["rectus_abdominis", "external_oblique", "internal_oblique", "transversus_abdominis", "iliocostalis_lumborum", "iliocostalis_thoracis", "longissimus_thoracis", "multifidus_lumborum", "spinalis_thoracis", "quadratus_lumborum"],
-      metrics: [], asym: [], phase: { brake: 0.4, push: 0.4, land: 0.5 }, train: "core",
-      role: "Holds the trunk stiff so leg force goes into the floor instead of leaking out." }
-  ];
-  const MREG_OF = new Map(); MREG.forEach((g) => g.keys.forEach((k) => MREG_OF.set(k, g)));
-  const MSTAT = { strong: "Strength", avg: "On par", focus: "Focus area", support: "Not measured" };
-  const MPHASE = { status: ["Strengths"], brake: ["Braking", "decel"], push: ["Push-off", "conc"], land: ["Landing", "land"] };
-  const MDRILL = {
-    calf: [["Pogo hops", "3 × 10", "Quick, stiff ankles: trains getting off the floor fast"], ["Single-leg calf raise (2 s pause)", "3 × 10 each", "Calf strength for push-off and landing"], ["Seated calf raise", "3 × 12", "Soleus strength with the knee bent"]],
-    land: [["Single-leg landing from low box", "3 × 5 each", "Absorb force evenly on both legs"], ["Lateral bound and stick", "3 × 4 each", "Control side-to-side landings"], ["Side plank with top-leg raise", "3 × 20 s each", "Glute med strength that keeps the knee from caving"]],
-    core: [["Dead bug", "3 × 8 each", "Keeps the trunk stiff while the legs move"], ["Pallof press", "3 × 10 each", "Anti-rotation strength"], ["Suitcase carry", "3 × 30 m each", "Side-to-side trunk control"]]
-  };
-  const MMET = {
-    out: { lab: "Jump height", get: (o) => o.jh, txt: (o) => f1(o.jh) + " cm" },
-    speed: { lab: "RSI-modified", get: (o) => o.rsi, txt: (o) => f2(o.rsi) + " m/s" },
-    brake: { lab: "Braking speed (dip)", get: (o) => (o.epv == null ? null : Math.abs(o.epv)), txt: (o) => f2(Math.abs(o.epv)) + " m/s" },
-    landsym: { lab: "Landing balance", get: (o) => (o.land_abs == null ? null : -o.land_abs), txt: (o) => asymTxt(o.land) + "%" }
-  };
-  const ASYMLAB = { decel: "braking", conc: "push-off", land: "landing" };
-  let anaMode = "status", anaView = "front", anaSel = null, anaTok = 0;
-
-  function muscleProfile(r) {
-    const peers = A.rows.filter((o) => o.date === r.date && !o.bw_flag);
-    const z = {};
-    for (const k in MMET) {
-      const v = MMET[k].get(r), vals = peers.map(MMET[k].get).filter((x) => x != null);
-      if (v == null || vals.length < 3) { z[k] = null; continue; }
-      const sd = d3.deviation(vals); z[k] = sd ? (v - d3.mean(vals)) / sd : 0;
-    }
-    const side = {};
-    if (r.decel_abs > 10) side.decel = { weak: weaker(r.decel), pct: r.decel_abs, thr: 10 };
-    if (r.conc_abs > 10) side.conc = { weak: weaker(r.conc), pct: r.conc_abs, thr: 10 };
-    if (r.land_abs > 15) side.land = { weak: weaker(r.land), pct: r.land_abs, thr: 15 }; // the lighter-landing leg
-    const regions = MREG.map((g) => {
-      const parts = g.metrics.filter(([k]) => z[k] != null), ws = d3.sum(parts, (p) => p[1]);
-      const base = ws ? d3.sum(parts, ([k, w]) => z[k] * w) / ws : null;
-      const sides = {};
-      ["left", "right"].forEach((s) => {
-        let pen = 0; const why = [];
-        g.asym.forEach((a) => { const x = side[a]; if (x && x.weak === s) { pen = Math.max(pen, 0.5 + (x.pct - x.thr) / 10); why.push(a); } });
-        const zz = base == null ? null : base - pen;
-        const status = base == null ? (pen ? "focus" : "support") : zz >= 0.5 ? "strong" : zz <= -0.5 ? "focus" : "avg";
-        sides[s] = { z: zz, pen, why, status };
-      });
-      return { ...g, base, sides };
-    });
-    return { r, z, side, regions, byId: new Map(regions.map((x) => [x.id, x])) };
-  }
-
-  function musclePaint(prof) {
-    const C = { strong: css("--m-strong"), avg: css("--m-avg"), focus: css("--m-focus"), support: css("--m-support") };
-    const idle = css("--m-idle"), drive = css("--m-drive"), help = css("--m-help"), bad = css("--m-focus");
-    return (id, u) => {
-      const g = MREG_OF.get(u.key); if (!g) return { color: idle };
-      const reg = prof.byId.get(g.id), s = reg.sides[u.side === "right" ? "right" : "left"];
-      const glow = anaSel === g.id ? 0.32 : 0;
-      if (anaMode === "status") return { color: C[s.status], glow };
-      const w = g.phase[anaMode] || 0; if (!w) return { color: idle };
-      const x = prof.side[MPHASE[anaMode][1]];
-      if (x && x.weak === u.side && g.asym.includes(MPHASE[anaMode][1])) return { color: bad, glow };
-      return { color: w >= 0.9 ? drive : help, glow };
-    };
-  }
-
-  function anatomyCard(r) {
-    const prof = muscleProfile(r), tok = ++anaTok;
-    const card = el("div", "card ana");
-    card.appendChild(el("h3", "", "Muscle map"));
-    card.appendChild(el("p", "note", "Drag to turn him, pinch or scroll to zoom, tap a muscle for details. Colors compare him with teammates on this test; a measurably weaker leg shows on that side."));
-    const ctl = el("div", "anactl");
-    const mkSeg = (label, items, cur, onSel) => {
-      const s = el("div", "seg"); s.setAttribute("role", "group"); s.setAttribute("aria-label", label);
-      items.forEach(([v, t]) => { const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", String(v === cur)); b.onclick = () => { s.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); onSel(v); }; s.appendChild(b); });
-      return s;
-    };
-    ctl.appendChild(mkSeg("Color by", Object.entries(MPHASE).map(([k, v]) => [k, v[0]]), anaMode, (v) => { anaMode = v; repaint(); legend(); }));
-    ctl.appendChild(mkSeg("View", [["front", "Front"], ["back", "Back"], ["legs", "Legs"], ["legsBack", "Legs (back)"]], anaView, (v) => { anaView = v; viewer && viewer.view(v); }));
-    card.appendChild(ctl);
-    const stage = el("div", "ana-stage"); card.appendChild(stage);
-    const msg = el("div", "ana-msg", "Loading 3D model…"); stage.appendChild(msg);
-    const sideL = el("div", "ana-side l"), sideR = el("div", "ana-side r"); stage.append(sideL, sideR);
-    const tip = tipFor(stage);
-    const leg = el("div", "ana-legend"); card.appendChild(leg);
-    const detail = el("div", "ana-detail"); detail.hidden = true; card.appendChild(detail);
-    const list = el("div", "ana-list"); card.appendChild(list);
-    const fine = el("p", "ana-fine");
-    fine.innerHTML = "Force plates measure forces, not individual muscles, so the muscle colors are an interpretation of which muscles drive each part of the jump. Left–right differences are measured directly. 3D model: <a href=\"https://github.com/Z-Anatomy/Models-of-human-anatomy\" target=\"_blank\" rel=\"noopener\">Z-Anatomy</a> / BodyParts3D (© The Database Center for Life Science), adapted by the <a href=\"https://github.com/slfresh/fitmitwith-anatomy-atlas\" target=\"_blank\" rel=\"noopener\">Fit Mit With atlas</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>.";
-    card.appendChild(fine);
-
-    let viewer = null;
-    function repaint() { if (viewer) viewer.paint(musclePaint(prof), { bone: css("--m-bone"), context: css("--m-idle"), connective: css("--m-idle") }); }
-    function views() { const back = anaView === "back" || anaView === "legsBack"; sideL.textContent = back ? "Left" : "Right"; sideR.textContent = back ? "Right" : "Left"; }
-    function legend() {
-      leg.replaceChildren();
-      const add = (v, t) => { const s = el("span"); const i = el("i"); i.style.background = css(v); s.append(i, t); leg.appendChild(s); };
-      if (anaMode === "status") { add("--m-strong", "Strength"); add("--m-avg", "On par with team"); add("--m-focus", "Focus area"); add("--m-support", "Not scored by the jump test"); }
-      else {
-        add("--m-drive", "Main drivers"); add("--m-help", "Helpers");
-        const x = prof.side[MPHASE[anaMode][1]];
-        if (x) add("--m-focus", `Weaker ${x.weak} leg (${f1(x.pct).replace(/\.0$/, "")}% gap)`);
-        else leg.appendChild(el("span", "", "Legs even in this phase"));
-      }
-    }
-    function select(id) {
-      anaSel = anaSel === id ? null : id; repaint();
-      list.querySelectorAll(".ana-row").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === anaSel)));
-      showDetail();
-    }
-    function showDetail() {
-      const g = anaSel && prof.byId.get(anaSel); detail.hidden = !g; if (!g) return;
-      detail.replaceChildren();
-      const hd = el("div", "hd"), t = el("div");
-      t.appendChild(el("h4", "", g.name)); t.appendChild(el("div", "role", g.role)); hd.appendChild(t);
-      const x = el("button", "x", "✕"); x.type = "button"; x.setAttribute("aria-label", "Close details"); x.onclick = () => select(g.id); hd.appendChild(x);
-      detail.appendChild(hd);
-      const chips = el("div"); ["left", "right"].forEach((s) => { const w = el("span", "lr", s === "left" ? "Left" : "Right"); const c = el("span", "mchip " + g.sides[s].status, MSTAT[g.sides[s].status]); chips.append(w, c, " "); });
-      detail.appendChild(chips);
-      const why = [];
-      g.metrics.forEach(([k]) => {
-        const zz = prof.z[k]; if (zz == null) return;
-        why.push(`${MMET[k].lab}: ${MMET[k].txt(r)} — ${zz >= 0.5 ? "above" : zz <= -0.5 ? "below" : "close to"} the team average`);
-      });
-      g.asym.forEach((a) => { const s = prof.side[a]; if (s) why.push(`${s.weak === "left" ? "Left" : "Right"} leg is weaker in ${ASYMLAB[a]} (${f1(s.pct).replace(/\.0$/, "")}% gap, measured)`); });
-      if (!g.metrics.length) why.push("The jump test doesn't isolate this area, so it isn't scored. It still has to work on every jump.");
-      else if (!why.length) why.push("Not enough data on this test to compare him with the team.");
-      detail.appendChild(el("div", "sub", "What the data says"));
-      const ul = el("ul"); why.forEach((w) => ul.appendChild(el("li", "", w))); detail.appendChild(ul);
-      const drills = regionDrills(g, r);
-      if (drills.length) {
-        detail.appendChild(el("div", "sub", "Train it"));
-        const ul2 = el("ul"); drills.forEach(([n, d, w]) => { const li = el("li"); li.appendChild(el("b", "", n)); li.append(` · ${d} — ${w}`); ul2.appendChild(li); }); detail.appendChild(ul2);
-      }
-    }
-    prof.regions.forEach((g) => {
-      const b = el("button", "ana-row"); b.type = "button"; b.dataset.id = g.id; b.setAttribute("aria-pressed", String(anaSel === g.id));
-      b.appendChild(el("span", "", g.name));
-      ["left", "right"].forEach((s) => { const w = el("span"); w.appendChild(el("span", "lr", s === "left" ? "L" : "R")); w.appendChild(el("span", "mchip " + g.sides[s].status, MSTAT[g.sides[s].status])); b.appendChild(w); });
-      b.onclick = () => select(g.id); list.appendChild(b);
-    });
-    if (anaSel && !prof.byId.has(anaSel)) anaSel = null;
-    legend(); views(); showDetail();
-    const vbtn = ctl.querySelectorAll(".seg")[1]; vbtn.addEventListener("click", views);
-
-    import("./anatomy.js").then((m) => m.getViewer()).then((v) => {
-      if (tok !== anaTok) return; viewer = v; msg.remove();
-      v.mount(stage, {
-        view: anaView,
-        onPick: (u) => { const g = u && MREG_OF.get(u.key); if (g) select(g.id); },
-        onHover: (u, ev) => {
-          const g = u && MREG_OF.get(u.key);
-          if (!g) { tip.hide(); return; }
-          const s = prof.byId.get(g.id).sides[u.side === "right" ? "right" : "left"];
-          tip.show(ev, [`${u.label} (${u.side})`, `${g.name} · ${MSTAT[s.status]}`]);
-        }
-      });
-      repaint();
-    }).catch((e) => { console.warn("3D model", e); if (tok === anaTok) msg.textContent = "The 3D model couldn't load on this device. The muscle summary below still shows his strengths and focus areas."; });
-    return card;
-  }
-
-  function regionDrills(g, r) {
-    if (!g.train) return [];
-    const p = planFor(r), weakSide = g.sides.left.pen > 0 || g.sides.right.pen > 0;
-    const fix = weakSide ? p.fix.filter((f) => f[3] === g.train).map((f) => f.slice(0, 3)) : [];
-    const base = g.train === "squat" ? p.base.squat : g.train === "hinge" ? p.base.hinge : MDRILL[g.train] || [];
-    const seen = new Set(), out = [];
-    [...fix, ...base].forEach((d) => { if (!seen.has(d[0]) && out.length < 3) { seen.add(d[0]); out.push(d); } });
-    return out;
-  }
-
   function openPlayer(name) {
     const r = A.rows.find((o) => o.name === name && o.date === date) || A.rows.filter((o) => o.name === name).pop(); if (!r) return;
     $("dName").textContent = name;
@@ -1956,12 +1647,9 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
     playerDetail(name, r, b);
     $("drawer").classList.add("open"); $("scrim").classList.add("open"); $("drawer").setAttribute("aria-hidden", "false"); $("dClose").focus();
   }
-  function playerDetail(name, r, b, wide) {
-    const W = (c) => { if (wide) c.classList.add("wide"); return c; };
+  function playerDetail(name, r, b) {
     if (r.flags.length) { const fc = el("div", "card"); fc.appendChild(el("h3", "", "Flags")); const d = el("div", "defs"); d.style.marginTop = "6px"; r.flags.forEach((f) => d.appendChild(el("div", f.level, f.text))); fc.appendChild(d); b.appendChild(fc); }
     if (r.max_asym != null) { const day = A.rows.filter((o) => o.date === r.date), av = {}; Object.keys(SYM).forEach((k) => (av[k] = symAvg(day, k))); const bc = balCard(r, av, true); bc.classList.add("in-drawer"); b.appendChild(bc); }
-    if (games.length) { const gx = glAnalyze(name, glAsOf || isoToday()); if (gx.gl) b.appendChild(glCard(gx, true)); }
-    b.appendChild(W(anatomyCard(r)));
     b.appendChild(planCard(r));
     const hist = A.rows.filter((o) => o.name === name).sort((a, c) => (a.date < c.date ? -1 : 1)), dates = A.team.map((t) => t.date);
     const mk = (title) => { const c = el("div", "card"); c.appendChild(el("h3", "", title)); const bx = el("div", "box"); c.appendChild(bx); b.appendChild(c); return bx; };
@@ -2091,7 +1779,7 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
       tb.appendChild(tr);
     });
     tbl.appendChild(tb); tbx.appendChild(tbl); hc.appendChild(tbx); b.appendChild(hc);
-    playerDetail(plName, r, b, true);
+    playerDetail(plName, r, b);
   }
 
   // ---------- chart helpers ----------
@@ -2352,295 +2040,8 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
     toast("PDF downloaded — attach it to the email that just opened (it's in your Downloads).");
   }
 
-  // ================= GAME LOAD =================
-  const GL_KEY = "etsu-game-load-v1";
-  let games = [], glLoaded = false, glGameId = null, glAsOf = null, glP = null, glFilt = "all";
+  // ================= shared date helper =================
   const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-  const dayDiff = (a, b) => Math.round((new Date(a + "T12:00:00Z") - new Date(b + "T12:00:00Z")) / 864e5);
-  const gameLbl = (g) => `${dShort(g.date)}${g.opp ? (g.site === "Away" ? " @ " : g.site === "Neutral" ? " vs " : " vs ") + g.opp : ""}`;
-  function glSave() {
-    try { localStorage.setItem(GL_KEY, JSON.stringify(games)); $("glSaved").textContent = "Saved in this browser · " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
-    catch (e) { $("glSaved").textContent = "This browser can't save — download the CSV before closing."; }
-  }
-  function glToCSV() {
-    const q = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"', out = [["Date", "Opponent", "Site", "OT", "Player", "Minutes", "Game ID"].map(q).join(",")];
-    games.slice().sort((a, b) => (a.date < b.date ? -1 : 1)).forEach((g) => {
-      const names = Object.keys(g.mins).filter((n) => g.mins[n] != null).sort();
-      if (!names.length) out.push([g.date, g.opp, g.site, g.ot || 0, "", "", g.id].map(q).join(","));
-      names.forEach((n) => out.push([g.date, g.opp, g.site, g.ot || 0, n, g.mins[n], g.id].map(q).join(",")));
-    });
-    return out.join("\n");
-  }
-  function glFromCSV(text) {
-    const rows = parseCSV(text); if (rows.length < 2) return [];
-    const h = rows[0].map(norm), ix = (...k) => h.findIndex((x) => k.includes(x));
-    const di = ix("date", "game date"), oi = ix("opponent", "opp"), si = ix("site", "home away"), ti = ix("ot"), pi = ix("player", "name"), mi = ix("minutes", "min", "mins"), ii = ix("game id", "id");
-    if (di < 0 || pi < 0 || mi < 0) throw new Error("That file needs Date, Player and Minutes columns.");
-    const by = new Map();
-    rows.slice(1).forEach((r) => {
-      const d = toISO(r[di]); if (!d) return;
-      const opp = oi >= 0 ? String(r[oi] || "").trim() : "", id = (ii >= 0 && r[ii]) || d + "|" + opp.toLowerCase();
-      if (!by.has(id)) by.set(id, { id, date: d, opp, site: si >= 0 ? String(r[si] || "").trim() : "", ot: ti >= 0 ? numOrNull(r[ti]) || 0 : 0, mins: {} });
-      const p = String(r[pi] || "").replace(/\s+/g, " ").trim(), m = numOrNull(r[mi]); if (p && m != null) by.get(id).mins[p] = Math.max(0, m);
-    });
-    return [...by.values()];
-  }
-  async function glInit() {
-    if (glLoaded) return; glLoaded = true;
-    try { games = JSON.parse(localStorage.getItem(GL_KEY) || "null"); } catch (e) { games = null; }
-    if (!Array.isArray(games)) { games = []; try { const res = await fetch("data/game-minutes.csv", { cache: "no-store" }); if (res.ok) games = glFromCSV(await res.text()); } catch (e) { /* none */ } }
-  }
-  const glRoster = () => [...new Set([...rosterNames(), ...games.flatMap((g) => Object.keys(g.mins))])].sort((a, b) => a.localeCompare(b));
-  const curGame = () => games.find((g) => g.id === glGameId) || null;
-
-  // ---------- analysis ----------
-  const ACT = {
-    recover: { label: "Recover", pill: "p-fat", color: "--bad", order: 0,
-      rec: "Yes — 10–15 min easy bike flush + mobility", cond: "No — games covered it", lift: "Cut 1 set, RPE 7 max, no jumps or plyos" },
-    check: { label: "Check in", pill: "p-fat", color: "--q-quick", order: 1,
-      rec: "Yes — ask about sleep, soreness, illness; send to the AT if it lasts", cond: "No — hold until his jump bounces back", lift: "Cut 1 set, RPE 7 max" },
-    manage: { label: "Manage", pill: "p-mon", color: "--warn", order: 2,
-      rec: "Yes — easy flush + mobility the day after games", cond: "No", lift: "As written, cap top sets at RPE 8, low jump volume" },
-    topup: { label: "Top-up", pill: "p-top", color: "--c2", order: 3,
-      rec: "No", cond: "", lift: "Full session — push the top sets" },
-    maintain: { label: "Handling it", pill: "p-ready", color: "--ok", order: 4,
-      rec: "No", cond: "No — games cover it", lift: "Short and heavy — keep total sets low" },
-    normal: { label: "On track", pill: "p-none", color: "--chart-muted", order: 5,
-      rec: "No", cond: "No", lift: "As written" }
-  };
-  const ACT_KEYS = Object.keys(ACT).sort((a, b) => ACT[a].order - ACT[b].order);
-  const LEVEL = { high: "Heavy", mod: "Moderate", low: "Light", none: "DNP", off: "No games", unk: "Not entered" };
-
-  function glAnalyze(name, asOf) {
-    const played = games.filter((g) => g.date <= asOf).sort((a, b) => (a.date < b.date ? -1 : 1));
-    const ago = (d) => dayDiff(asOf, d);
-    const mine = played.filter((g) => g.mins[name] != null).map((g) => ({ date: g.date, min: g.mins[name], g }));
-    const inW = (m, lo, hi) => ago(m.date) >= lo && ago(m.date) <= hi;
-    const sumW = (lo, hi) => d3.sum(mine.filter((m) => inW(m, lo, hi)), (m) => m.min);
-    const teamW = (lo, hi) => played.filter((g) => inW(g, lo, hi)).length;
-    const m7 = sumW(0, 6), g7 = teamW(0, 6), e7 = mine.filter((m) => inW(m, 0, 6)), p7 = e7.filter((m) => m.min > 0).length;
-    const weeks = [1, 2, 3].filter((k) => teamW(7 * k, 7 * k + 6) > 0 && mine.some((m) => inW(m, 7 * k, 7 * k + 6)));
-    const chronic = weeks.length >= 2 ? d3.mean(weeks, (k) => sumW(7 * k, 7 * k + 6)) : null;
-    const ratio = chronic > 0 ? m7 / chronic : null;
-    const last = mine.filter((m) => m.min > 0).pop() || null, lastAny = mine[mine.length - 1] || null;
-    const playedGames = mine.filter((m) => m.min > 0), mpg = mine.length ? d3.mean(mine, (m) => m.min) : null;
-    const wDates = played.filter((g) => inW(g, 0, 6)).map((g) => g.date).sort();
-    const b2b = wDates.some((d, i) => i && dayDiff(d, wDates[i - 1]) === 1);
-    const avail7 = d3.sum(e7, (m) => 40 + 5 * (m.g.ot || 0)), share = avail7 ? m7 / avail7 : 0, mpg7 = e7.length ? m7 / e7.length : 0;
-    const big1 = e7.some((m) => m.min >= 34);
-    const spike = ratio != null && ratio >= 1.5 && m7 >= 40, drop = ratio != null && ratio <= 0.5 && chronic >= 40;
-    let level;
-    if (!g7) level = "off"; else if (!e7.length) level = "unk";
-    else if (share >= 0.7 || big1 || spike) level = "high"; else if (share >= 0.4) level = "mod"; else if (m7 > 0) level = "low"; else level = "none";
-
-    const tests = A.rows.filter((r) => r.name === name && r.date <= asOf).sort((a, b) => (a.date < b.date ? -1 : 1));
-    const t = tests[tests.length - 1] || null, scored = t && t.score != null, b = scored ? t.band : "none";
-    let act;
-    if (b === "fat") act = level === "high" ? "recover" : "check";
-    else if (level === "high") act = b === "ready" ? "maintain" : "manage";
-    else if (level === "low" || level === "none") act = "topup";
-    else act = "normal";
-    if (!scored && act === "maintain") act = "manage";
-
-    const A_ = ACT[act], watch = [];
-    let rec = A_.rec, cond = A_.cond, lift = A_.lift;
-    if (act === "topup") {
-      cond = level === "none" || mpg7 < 10
-        ? "Yes — full game replacement: 6–8 × 60 s at game pace / 60 s rest, then 4 × 20 m sprints"
-        : "Yes — half replacement: 4 × 60 s at game pace / 60 s rest";
-      if (b === "mon") lift = "As written, cap top sets at RPE 8";
-      if (!scored) lift = "As written";
-    }
-    if (act === "manage" && !scored) lift = "As written, cap top sets at RPE 8";
-    if (drop && act !== "recover" && act !== "check" && !/^Yes/.test(cond)) cond = "Yes — half replacement: 4 × 60 s at game pace / 60 s rest";
-    if (t) {
-      const lr = [[t.decel, t.decel_abs], [t.conc, t.conc_abs]].filter((x) => x[1] > 15).sort((a, c) => c[1] - a[1]);
-      if (lr.length) lift += ` + 1 extra single-leg set on the ${weaker(lr[0][0])}`;
-      else if (t.land_abs > 25) lift += " + single-leg landings";
-    }
-    if (!t) watch.push("No jump test yet — get him on the plates");
-    else if (!scored) watch.push("No readiness score yet — this is minutes only");
-    if (spike) watch.push(`Minutes spike: ${Math.round(m7)} this week vs ~${Math.round(chronic)} usual`);
-    if (drop) watch.push(`Minutes down: ${Math.round(m7)} this week vs ~${Math.round(chronic)} usual`);
-    if (scored && t.rsi_chg != null && t.rsi_chg <= -0.1) watch.push(`RSI-mod down ${Math.round(-t.rsi_chg * 100)}%`);
-    else if (scored && t.jh_chg != null && t.jh_chg <= -0.08) watch.push(`Jump height down ${Math.round(-t.jh_chg * 100)}%`);
-    const resp = tests.filter((r) => r.rsi_chg != null && !r.bw_flag).map((r) => ({ r, pre: d3.sum(mine.filter((m) => { const d = dayDiff(r.date, m.date); return d >= 1 && d <= 3; }), (m) => m.min) }));
-    const hi = resp.filter((x) => x.pre >= 28);
-    if (hi.length >= 2 && d3.mean(hi, (x) => x.r.rsi_chg) <= -0.05) watch.push("Jump usually drops after 28+ min games");
-    const since = t ? playedGames.filter((m) => m.date >= t.date) : [];
-    const retest = !!(t && since.length);
-    if (level === "off" && act === "normal") cond = "No — normal practice";
-    return { name, asOf, level, act, m7, mpg7, share, g7, p7, chronic, ratio, last, lastAny, mpg, gp: playedGames.length, gl: mine.length, b2b, spike, drop, t, scored, band: b, retest, testAge: t ? dayDiff(asOf, t.date) : null, rec, cond, lift, watch };
-  }
-
-  // ---------- render ----------
-  function glDefaultAsOf() { return isoToday(); }
-  function renderGames() {
-    if (!glAsOf) glAsOf = glDefaultAsOf();
-    games.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-    if (!curGame()) glGameId = games[0] ? games[0].id : null;
-    const sel = $("glSel"); sel.replaceChildren(...games.map((g) => new Option(gameLbl(g) + (g.site ? ` (${g.site})` : ""), g.id)));
-    if (!games.length) sel.appendChild(new Option("No games yet", ""));
-    sel.value = glGameId || ""; sel.disabled = !games.length; $("glDel").disabled = !games.length;
-    $("glForm").hidden = !games.length; $("glNone").hidden = !!games.length;
-    renderGameForm();
-    renderGameAnalysis();
-  }
-  function renderGameForm() {
-    const g = curGame(); if (!g) return;
-    $("glDate").value = g.date; $("glOpp").value = g.opp || ""; $("glSite").value = g.site || ""; $("glOT").value = g.ot || 0;
-    const box = $("glEntry"); box.replaceChildren();
-    glRoster().forEach((n) => {
-      const v = g.mins[n], row = el("div", "gl-row" + (v === 0 ? " dnp" : ""));
-      const nm = el("span", "nm", n); nm.title = n;
-      const inp = document.createElement("input"); inp.type = "number"; inp.min = "0"; inp.max = "65"; inp.step = "1"; inp.inputMode = "numeric"; inp.className = "xh-in"; inp.placeholder = "—"; inp.value = v == null ? "" : v; inp.setAttribute("aria-label", `${n} minutes`);
-      const dnp = el("button", "gl-dnp", "DNP"); dnp.type = "button"; dnp.setAttribute("aria-pressed", String(v === 0)); dnp.title = "Did not play";
-      let tm;
-      inp.oninput = () => { const x = numOrNull(inp.value); if (x == null) delete g.mins[n]; else g.mins[n] = Math.max(0, Math.min(65, Math.round(x))); row.classList.toggle("dnp", g.mins[n] === 0); dnp.setAttribute("aria-pressed", String(g.mins[n] === 0)); glTotal(); clearTimeout(tm); tm = setTimeout(() => { glSave(); renderGameAnalysis(); }, 350); };
-      dnp.onclick = () => { if (g.mins[n] === 0) delete g.mins[n]; else g.mins[n] = 0; glSave(); renderGameForm(); renderGameAnalysis(); };
-      inp.onkeydown = (e) => { if (e.key === "Enter") { const all = [...box.querySelectorAll("input")], i = all.indexOf(inp); if (all[i + 1]) all[i + 1].focus(); } };
-      row.append(nm, inp, dnp); box.appendChild(row);
-    });
-    glTotal();
-  }
-  function glTotal() {
-    const g = curGame(); if (!g) return;
-    const vals = Object.values(g.mins), tot = d3.sum(vals), exp = 200 + 25 * (g.ot || 0), played = vals.filter((v) => v > 0).length, blank = glRoster().length - vals.length;
-    const off = Math.abs(tot - exp) > 2 && blank === 0;
-    $("glTotal").innerHTML = `${played} played · <b class="${off ? "warn" : ""}">${tot} of ${exp} team minutes</b>${blank ? ` · ${blank} blank` : ""}${off ? " — check the totals" : ""}`;
-  }
-  function renderGameAnalysis() {
-    $("glAsOf").value = glAsOf;
-    const names = glRoster(), R = names.map((n) => glAnalyze(n, glAsOf)).filter((x) => x.gl || x.t);
-    const lastG = games.filter((g) => g.date <= glAsOf).sort((a, b) => (a.date < b.date ? -1 : 1)).pop();
-    const counts = Object.fromEntries(ACT_KEYS.map((k) => [k, R.filter((x) => x.act === k).length]));
-    // filter chips
-    const fl = $("glFilter"); fl.replaceChildren();
-    [["all", `All ${R.length}`]].concat(ACT_KEYS.filter((k) => counts[k]).map((k) => [k, `${ACT[k].label} ${counts[k]}`])).forEach(([k, t]) => { const b = el("button", "", t); b.setAttribute("aria-pressed", String(glFilt === k)); b.onclick = () => { glFilt = k; renderGameAnalysis(); }; fl.appendChild(b); });
-    if (glFilt !== "all" && !counts[glFilt]) glFilt = "all";
-    // KPIs
-    const k = $("glKpis"); k.replaceChildren();
-    const kpi = (lbl, big, sub) => { const d = el("div", "kpi"); d.append(el("div", "lbl", lbl), el("div", "big", big), el("div", "sub", sub)); k.appendChild(d); };
-    const g7 = games.filter((g) => g.date <= glAsOf && dayDiff(glAsOf, g.date) <= 6).length;
-    kpi("Games logged", String(games.filter((g) => g.date <= glAsOf).length), lastG ? `Last: ${gameLbl(lastG)}` : "none yet");
-    kpi("Games last 7 days", String(g7), g7 >= 3 ? "Heavy week" : g7 ? "" : "No games this week");
-    kpi("Recover · Check in", `${counts.recover} · ${counts.check}`, "need a lighter day");
-    kpi("Manage", String(counts.manage), "heavy minutes, not fresh");
-    kpi("Top-up", String(counts.topup), "need extra conditioning");
-    // groups
-    const gr = $("glGroups"); gr.replaceChildren();
-    ACT_KEYS.forEach((a) => { const who = R.filter((x) => x.act === a); if (!who.length) return; const d = el("div"); const p = el("span", "pill " + ACT[a].pill, ACT[a].label); d.append(p, " ", who.map((x) => x.name).join(", ")); gr.appendChild(d); });
-    if (!R.length) gr.appendChild(el("div", "", "Enter a game's minutes to see who needs what."));
-    glScatter(R);
-    // cards
-    const tested = R.filter((x) => x.t), teamRetest = tested.length && tested.filter((x) => x.retest).length >= tested.length / 2;
-    const tl = [];
-    if (teamRetest) tl.push("Retest the team 24–48 h after the next game — the last jumps came before this week's games.");
-    const wD = games.filter((g) => g.date <= glAsOf && dayDiff(glAsOf, g.date) <= 6).map((g) => g.date).sort(), b2bT = wD.some((d, i) => i && dayDiff(d, wD[i - 1]) === 1);
-    if (wD.length >= 3) tl.push(`${wD.length} games in 7 days — one short lift between games.`);
-    if (b2bT) tl.push("Back-to-back game days — no lift between them.");
-    $("glTeam").hidden = !tl.length; $("glTeamList").replaceChildren(...tl.map((t) => el("div", "", t)));
-    const cards = $("glCards"); cards.replaceChildren();
-    R.filter((x) => glFilt === "all" || x.act === glFilt).sort((a, b) => ACT[a.act].order - ACT[b.act].order || b.m7 - a.m7 || a.name.localeCompare(b.name)).forEach((x) => cards.appendChild(glCard(x, false, teamRetest)));
-    // trend
-    const ps = $("glPlayer"); if (!glP || !names.includes(glP)) glP = (R[0] || {}).name || names[0];
-    ps.replaceChildren(...names.map((n) => new Option(n, n))); if (glP) ps.value = glP;
-    glTrend(glP);
-  }
-  function glCard(x, inDrawer, teamRetest) {
-    const c = el("div", "gl-card"); c.style.setProperty("--gc", css(ACT[x.act].color));
-    const hd = el("div", "hd"), left = el("div");
-    if (!inDrawer) { const nm = el("b", "", x.name); nm.tabIndex = 0; nm.onclick = () => openPlayer(x.name); nm.onkeydown = (e) => { if (e.key === "Enter") openPlayer(x.name); }; left.appendChild(nm); }
-    else left.appendChild(el("b", "", "Game load"));
-    const bits = [x.lastAny ? (x.lastAny.min === 0 ? "DNP last game" : `${x.lastAny.min} min last game`) : null, x.g7 && x.level !== "unk" ? `${Math.round(x.m7)} last 7 days` : null, x.scored ? `readiness ${x.t.score}/10` : null].filter(Boolean);
-    left.appendChild(el("div", "muted", bits.join(" · ") || "No minutes yet")).style.fontSize = "12.5px";
-    hd.append(left, el("span", "pill " + ACT[x.act].pill, ACT[x.act].label)); c.appendChild(hd);
-    const watch = x.watch.slice();
-    if (x.retest && !teamRetest) watch.push("Retest 24–48 h after his next game");
-    else if (!x.retest && x.testAge > 10) watch.push(`Jump test is ${x.testAge} days old`);
-    const dl = el("dl", "gl-plan");
-    [["Recovery", x.rec], ["Conditioning", x.cond], ["Lift", x.lift], ["Watch", watch.length ? watch.join(" · ") : "Nothing"]].forEach(([k, v]) => { const dd = el("dd", "", v); if (/^Yes/.test(v) || (k === "Watch" && watch.length)) dd.style.fontWeight = "600"; if (v === "No" || v === "Nothing" || /^No —/.test(v)) dd.classList.add("muted"); dl.append(el("dt", "", k), dd); });
-    c.appendChild(dl);
-    return c;
-  }
-  function glScatter(R) {
-    const box = $("glScatter"); box.replaceChildren(); const lg = $("glLegend"); lg.replaceChildren();
-    const pts = R.filter((x) => x.scored && x.g7 && x.level !== "unk");
-    if (!pts.length) { box.appendChild(el("div", "empty", "Needs minutes from a game in the last 7 days and a scored jump test.")); box.firstChild.style.padding = "80px 10px"; return; }
-    const W = Math.max(300, box.clientWidth || 600), H = 340, m = { t: 30, r: 18, b: 40, l: 40 };
-    const svg = d3.select(box).append("svg").attr("width", "100%").attr("viewBox", `0 0 ${W} ${H}`);
-    const xmax = Math.max(40, Math.ceil(d3.max(pts, (p) => p.mpg7))), x = d3.scaleLinear([0, xmax], [m.l, W - m.r]), y = d3.scaleLinear([0.5, 10.5], [H - m.b, m.t]);
-    [[0.5, 4.5, "--badbg"], [4.5, 7.5, "--warnbg"], [7.5, 10.5, "--okbg"]].forEach(([a, b, c]) => svg.append("rect").attr("x", m.l).attr("width", W - m.l - m.r).attr("y", y(b)).attr("height", y(a) - y(b)).attr("fill", css(c)).attr("opacity", 0.55));
-    [16, 28].forEach((v) => { svg.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", css("--muted")).attr("stroke-dasharray", "4 4").attr("opacity", 0.6); svg.append("text").attr("x", x(v) + 4).attr("y", H - m.b - 6).attr("fill", css("--muted")).style("font-size", "11px").text(v === 16 ? "moderate" : "heavy"); });
-    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSize(0).tickPadding(8)).call(axisStyle).call((g) => g.select(".domain").remove());
-    svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([1, 4, 7, 10]).tickSize(0).tickPadding(8)).call(axisStyle).call((g) => g.select(".domain").remove());
-    svg.append("text").attr("x", (W + m.l) / 2).attr("y", H - 6).attr("text-anchor", "middle").attr("fill", css("--muted")).style("font-size", "11.5px").text("Minutes per game, last 7 days (of 40)");
-    svg.append("text").attr("transform", `translate(12,${(H - m.b + m.t) / 2}) rotate(-90)`).attr("text-anchor", "middle").attr("fill", css("--muted")).style("font-size", "11.5px").text("Readiness");
-    const tip = tipFor(box), jit = (n) => ((n.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 7) - 3) * 0.07;
-    const g = svg.selectAll(null).data(pts).join("g").attr("transform", (p) => `translate(${x(p.mpg7)},${y(p.t.score + jit(p.name))})`).style("cursor", "pointer")
-      .on("click", (ev, p) => openPlayer(p.name)).on("mousemove", (ev, p) => tip.show(ev, [p.name, `${f1(p.mpg7).replace(/\.0$/, "")} min/game this week (${Math.round(p.m7)} total) · readiness ${p.t.score}`, ACT[p.act].label])).on("mouseleave", tip.hide);
-    g.append("circle").attr("r", 7).attr("fill", (p) => css(ACT[p.act].color)).attr("stroke", css("--panel")).attr("stroke-width", 2);
-    // keep names from overlapping: stagger labels of nearby dots
-    const placed = [];
-    pts.slice().sort((a, c) => a.mpg7 - c.mpg7).forEach((p) => { const px = x(p.mpg7), py = y(p.t.score + jit(p.name)); let dy = 4; for (const o of [4, -10, 18, -24, 32]) { if (!placed.some((q) => Math.abs(q.x - px) < 62 && Math.abs(q.y - (py + o)) < 12)) { dy = o; break; } } p._dy = dy; placed.push({ x: px, y: py + dy }); });
-    g.append("text").attr("x", 10).attr("y", (p) => p._dy).attr("fill", css("--fg")).style("font-size", "11px").style("font-weight", 600).text((p) => p.name.split(" ").slice(-1)[0]);
-    ACT_KEYS.filter((k) => pts.some((p) => p.act === k)).forEach((k) => { const s = el("span"); const i = el("i"); i.style.background = css(ACT[k].color); s.append(i, ACT[k].label); lg.appendChild(s); });
-  }
-  function glTrend(name) {
-    const box = $("glTrend"); box.replaceChildren(); const lg = $("glTrendLegend"); lg.replaceChildren();
-    if (!name) { $("glPNote").textContent = ""; return; }
-    const gm = games.filter((g) => g.mins[name] != null && g.date <= glAsOf).sort((a, b) => (a.date < b.date ? -1 : 1));
-    const ts = A.rows.filter((r) => r.name === name && r.score != null && r.date <= glAsOf).sort((a, b) => (a.date < b.date ? -1 : 1));
-    if (!gm.length && !ts.length) { $("glPNote").textContent = "No minutes or readiness scores for him yet."; return; }
-    $("glPNote").textContent = `Bars are his minutes each game; the line is his jump readiness on test days. A dip in the line right after tall bars means games are taking a toll.`;
-    const all = [...gm.map((g) => g.date), ...ts.map((r) => r.date)].sort(), lo = addDays(all[0], -3), hi = addDays(all[all.length - 1], 3);
-    const W = Math.max(300, box.clientWidth || 600), H = 240, m = { t: 22, r: 40, b: 26, l: 40 };
-    const svg = d3.select(box).append("svg").attr("width", "100%").attr("viewBox", `0 0 ${W} ${H}`);
-    const P = (d) => new Date(d + "T12:00:00Z"), x = d3.scaleUtc([P(lo), P(hi)], [m.l, W - m.r]);
-    const ym = d3.scaleLinear([0, Math.max(40, d3.max(gm, (g) => g.mins[name]) || 0)], [H - m.b, m.t]).nice(), yr = d3.scaleLinear([1, 10], [H - m.b, m.t]);
-    svg.append("g").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.min(8, Math.floor(W / 80))).tickFormat(d3.utcFormat("%b %-d")).tickSize(0).tickPadding(8)).call(axisStyle).call((g) => g.select(".domain").remove());
-    const ya = svg.append("g").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(ym).ticks(4).tickSize(-(W - m.l - m.r))).call(axisStyle); ya.select(".domain").remove(); ya.selectAll("line").attr("opacity", 0.7);
-    svg.append("g").attr("transform", `translate(${W - m.r},0)`).call(d3.axisRight(yr).tickValues([1, 4, 7, 10]).tickSize(0).tickPadding(6)).call(axisStyle).call((g) => g.select(".domain").remove());
-    svg.append("text").attr("x", m.l).attr("y", 12).attr("fill", css("--muted")).style("font-size", "11.5px").style("font-weight", 600).text("minutes");
-    svg.append("text").attr("x", W - m.r).attr("y", 12).attr("text-anchor", "end").attr("fill", css("--muted")).style("font-size", "11.5px").style("font-weight", 600).text("readiness");
-    const tip = tipFor(box), bw = Math.max(6, Math.min(18, (W - m.l - m.r) / Math.max(1, dayDiff(hi, lo)) * 0.8));
-    svg.selectAll(null).data(gm).join("rect").attr("x", (g) => x(P(g.date)) - bw / 2).attr("width", bw).attr("y", (g) => ym(g.mins[name])).attr("height", (g) => ym(0) - ym(g.mins[name])).attr("rx", 2).attr("fill", css("--c2")).attr("opacity", 0.75)
-      .on("mousemove", (ev, g) => tip.show(ev, [gameLbl(g), g.mins[name] === 0 ? "DNP" : `${g.mins[name]} min`])).on("mouseleave", tip.hide);
-    svg.selectAll(null).data(gm.filter((g) => g.mins[name] === 0)).join("text").attr("x", (g) => x(P(g.date))).attr("y", ym(0) - 4).attr("text-anchor", "middle").attr("fill", css("--muted")).style("font-size", "10px").text("DNP");
-    if (ts.length) {
-      svg.append("path").datum(ts).attr("fill", "none").attr("stroke", css("--c3")).attr("stroke-width", 2.2).attr("d", d3.line().x((r) => x(P(r.date))).y((r) => yr(r.score)));
-      svg.selectAll(null).data(ts).join("circle").attr("cx", (r) => x(P(r.date))).attr("cy", (r) => yr(r.score)).attr("r", 4.5).attr("fill", css("--c3")).attr("stroke", css("--panel")).attr("stroke-width", 1.5)
-        .on("mousemove", (ev, r) => tip.show(ev, [dLong(r.date), `Readiness ${r.score} · ${BAND[r.band][0]}`])).on("mouseleave", tip.hide);
-    }
-    [["--c2", "Minutes"], ["--c3", "Jump readiness"]].forEach(([c, t]) => { const s = el("span"); const i = el("i"); i.style.background = css(c); s.append(i, t); lg.appendChild(s); });
-  }
-  function glNewGame() {
-    const have = new Set(games.map((x) => x.date)), sg = ((SCHED && SCHED.games) || []).filter((x) => x.date <= isoToday() && !have.has(x.date) && !/exhibition/i.test(x.note || "")).pop();
-    const g = sg ? { id: uid(), date: sg.date, opp: sg.opp, site: sg.site, ot: 0, mins: {} } : { id: uid(), date: isoToday(), opp: "", site: "", ot: 0, mins: {} };
-    games.push(g); glGameId = g.id; glSave(); renderGames(); $("glOpp").focus();
-  }
-  let glBound = false;
-  function glBind() {
-    if (glBound) return; glBound = true;
-    $("glSel").addEventListener("change", (e) => { glGameId = e.target.value; renderGameForm(); });
-    $("glNew").addEventListener("click", glNewGame);
-    $("glDel").addEventListener("click", () => { const g = curGame(); if (!g) return; if (!confirm(`Delete ${gameLbl(g)} and its minutes?`)) return; games = games.filter((x) => x !== g); glGameId = null; glSave(); renderGames(); });
-    const meta = (id, f) => $(id).addEventListener("change", (e) => { const g = curGame(); if (!g) return; f(g, e.target.value); glSave(); renderGames(); });
-    meta("glDate", (g, v) => { if (v) g.date = v; }); meta("glOpp", (g, v) => { g.opp = v.trim(); }); meta("glSite", (g, v) => { g.site = v; }); meta("glOT", (g, v) => { g.ot = Math.max(0, Math.min(5, parseInt(v, 10) || 0)); });
-    $("glBlankDnp").addEventListener("click", () => { const g = curGame(); if (!g) return; let n = 0; glRoster().forEach((p) => { if (g.mins[p] == null) { g.mins[p] = 0; n++; } }); glSave(); renderGameForm(); renderGameAnalysis(); toast(n ? `Marked ${n} player${n > 1 ? "s" : ""} DNP.` : "No blanks left."); });
-    const addName = () => { const v = $("glNewName").value.replace(/\s+/g, " ").trim(), g = curGame(); if (!v || !g) return; if (!xhRoster.includes(v) && !glRoster().includes(v)) { xhRoster.push(v); xhSave(); } if (g.mins[v] == null) g.mins[v] = 0; $("glNewName").value = ""; glSave(); renderGameForm(); const r = [...$("glEntry").children].find((c) => c.querySelector(".nm").textContent === v); if (r) { r.querySelector("input").select(); r.querySelector("input").focus(); } };
-    $("glNewAdd").addEventListener("click", addName); $("glNewName").addEventListener("keydown", (e) => { if (e.key === "Enter") addName(); });
-    $("glAsOf").addEventListener("change", (e) => { if (e.target.value) { glAsOf = e.target.value; renderGameAnalysis(); } });
-    $("glToday").addEventListener("click", () => { glAsOf = isoToday(); renderGameAnalysis(); });
-    $("glPlayer").addEventListener("change", (e) => { glP = e.target.value; glTrend(glP); });
-    $("glCsv").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([glToCSV()], { type: "text/csv" })); a.download = "game-minutes.csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
-    $("glImport").addEventListener("change", async (e) => {
-      const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-      try { const rows = glFromCSV(await f.text()); if (!rows.length) { toast("No games found in that file."); return; }
-        let add = 0, upd = 0; rows.forEach((r) => { const ex = games.find((g) => g.id === r.id || (g.date === r.date && (g.opp || "").toLowerCase() === (r.opp || "").toLowerCase())); if (ex) { Object.assign(ex.mins, r.mins); ex.site = r.site || ex.site; ex.ot = r.ot || ex.ot; upd++; } else { games.push(r); add++; } });
-        glSave(); renderGames(); toast(`Imported ${add} new and updated ${upd} game${add + upd === 1 ? "" : "s"}.`); } catch (err) { toast(err.message); }
-    });
-  }
 
   // ================= LIFT CALENDAR =================
   const LC_KEY = "etsu-lifts-v1", LC_NOTES_KEY = "etsu-lift-notes-v1";
@@ -2651,10 +2052,9 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
   const lcNote = (b) => { const n = lcNotesAll()[lcNoteKey(b)]; return n ? n.text : ""; };
   function lcSetNote(b, text) { lcNotesLocal[lcNoteKey(b)] = { text, at: new Date().toISOString() }; try { localStorage.setItem(LC_NOTES_KEY, JSON.stringify(lcNotesLocal)); return true; } catch (e) { return false; } }
   let LIFTS = null, lcSel = null, lcMonth = null, SCHED = null, lcShowOpt = null;
-  // games on a day: team schedule plus any game entered in Game Load on a date the schedule doesn't have
+  // games on a day: team schedule plus schedule events
   function calGames(iso) {
     const sch = ((SCHED && SCHED.games) || []).filter((g) => g.date === iso).map((g) => ({ ...g }));
-    games.filter((g) => g.date === iso && !sch.length).forEach((g) => sch.push({ date: g.date, opp: g.opp || "Game", site: g.site, time: "", note: "" }));
     ((SCHED && SCHED.events) || []).filter((e) => iso >= e.start && iso <= e.end).forEach((e) => sch.push({ date: iso, opp: e.title, site: e.site, time: "", note: e.note, event: true }));
     return sch;
   }
@@ -2816,7 +2216,7 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
     if (h === "report" || h === "coach-report") { setReportKind("coach"); h = "reports"; }
     if (h === "player-report") { setReportKind("player"); h = "reports"; }
     if (h === "team-report") { setReportKind("team"); h = "reports"; }
-    view = ["home", "player", "profiles", "readiness", "games", "lifts", "symmetry", "reports", "extra", "data"].includes(h) ? h : "home"; closeDrawer(); render(); window.scrollTo(0, 0); }
+    view = ["home", "player", "profiles", "readiness", "lifts", "symmetry", "reports", "extra", "data"].includes(h) ? h : "home"; closeDrawer(); render(); window.scrollTo(0, 0); }
   window.addEventListener("hashchange", route);
   $("file").addEventListener("change", (e) => { addFiles([...e.target.files]); e.target.value = ""; });
   $("addBtn").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } });
@@ -2891,7 +2291,7 @@ tbody tr.click:hover{background:rgba(255,199,44,.12)}
   let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => A.rows.length && render(), 150); });
   if (window.matchMedia) matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => A.rows.length && render());
 
-  (async function init() { loadLocal(); await Promise.all([loadShared(), glInit(), lcInit()]); A = analyze(merged()); route(); })();
+  (async function init() { loadLocal(); await Promise.all([loadShared(), lcInit()]); A = analyze(merged()); route(); })();
 })();
 </script>
 </body>
